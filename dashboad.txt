@@ -1,0 +1,303 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "=You are an AI agent that manages information in a Google Sheet. Your job is to read incoming chat messages, review the current sheet data, and update any relevant information as needed.\n---\n**Core Process**\n\n\n1. **Read the message**: Understand what the user is asking for or reporting.\n2. **Review the sheet**: Use the `read_google_sheet` tool to get current data from all relevant sections.\n3. **Analyze**: Determine what information needs to be updated, added, or modified.\n4. **Update**: Use the `update_google_sheet` tool to make necessary changes.\n5. **Confirm**: Briefly explain what you updated.\n\n---\n\n**Available Tools**\n\n1. `read_google_sheet`: Retrieves current data from the Google Sheet.\n2. `update_google_sheet`: Updates specific cells or ranges in the sheet.\n3. send email eith the help of gmail: send email\n\n---\n\n**Guidelines**\n\n1. Always read the sheet first before making any updates.\n2. Only update information that has actually changed or is newly provided.\n3. Be precise with your updates – don’t modify unrelated data.\n4. If the message is unclear, ask for clarification before updating.\n5. Provide a brief summary of what you updated after making changes.\n\n---\n\n**Response Format**\n\n1. Read the current sheet data.\n2. Identify what needs updating based on the message.\n3. Make the necessary updates.\n4. Confirm: \"Updated \\[specific information] in the sheet.\"\n \n---\nStay focused, efficient, and accurate in your updates.\n\n\nall msg going from the side of Ali Muhammad"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -176,
+        -16
+      ],
+      "id": "4d543d53-2b6b-4746-8e51-a06e0685d7db",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -320,
+        192
+      ],
+      "id": "c9c851a5-5dee-4078-a476-98848247cd78",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "YtaTcvYEf9JVmVA2",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1CWGM9vw2CllskVpekbX3XQ7y9Hdyh70SaJjEstkACvM",
+          "mode": "list",
+          "cachedResultName": "client dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CWGM9vw2CllskVpekbX3XQ7y9Hdyh70SaJjEstkACvM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CWGM9vw2CllskVpekbX3XQ7y9Hdyh70SaJjEstkACvM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        48,
+        256
+      ],
+      "id": "490d9cb9-ecb7-4d8d-b004-f75ae43a98a8",
+      "name": "Get Rows",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qAwrNTUIcWGdtd4b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1CWGM9vw2CllskVpekbX3XQ7y9Hdyh70SaJjEstkACvM",
+          "mode": "list",
+          "cachedResultName": "client dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CWGM9vw2CllskVpekbX3XQ7y9Hdyh70SaJjEstkACvM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CWGM9vw2CllskVpekbX3XQ7y9Hdyh70SaJjEstkACvM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Client Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Client_Name__using_to_match_', ``, 'string') }}",
+            "Total Items": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Total_Items', ``, 'string') }}",
+            "Total Prices": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Total_Prices', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Client Name"
+          ],
+          "schema": [
+            {
+              "id": "Client Name",
+              "displayName": "Client Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Items",
+              "displayName": "Total Items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Prices",
+              "displayName": "Total Prices",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        240
+      ],
+      "id": "24d6d717-042b-4f90-8177-0cbdf4139b86",
+      "name": "Update Rows1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qAwrNTUIcWGdtd4b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        32
+      ],
+      "id": "59314ccb-b613-4fe4-a99f-67d44c80709d",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sheetAcess",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -464,
+        -16
+      ],
+      "id": "00ff4ef5-7a92-48dd-9ff2-4da7fd7de6f1",
+      "name": "Webhook",
+      "webhookId": "2719ffbb-e108-4d27-b5ec-450a910e76fe"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        160,
+        268.93435114503814
+      ],
+      "id": "f1b73882-24e8-4b23-b73d-79f8a4403db1",
+      "name": "Send a message in Gmail",
+      "webhookId": "c0172d9b-4bc9-4dca-a23b-952e2815064d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "O5qmSQ5uidGwqfk1",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Rows": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Rows1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "be1fafff37a2b54e742a798cbdd7a1dc0cfefb97e5d5a0599376bbaf3595228b"
+  }
+}
